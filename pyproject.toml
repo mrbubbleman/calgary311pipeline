@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calgary311"
+version = "0.1.0"
+description = "Calgary 311 open data: API to star schema with Spark on Databricks"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31"]
+
+[project.optional-dependencies]
+# Databricks supplies Spark itself, so pyspark is only needed locally and in CI.
+dev = ["pyspark==3.5.3", "pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+calgary311-ingest = "calgary311.ingest:main"
+calgary311-pipeline = "calgary311.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
